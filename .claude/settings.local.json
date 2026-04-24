@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.igloo.inc)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s \"http://localhost:3000/src/main.js\")",
+      "Bash(curl -s \"http://localhost:3001/src/main.js\")",
+      "Bash(curl -s \"http://localhost:3001/src/core/Scene.js\")",
+      "Bash(curl -s \"http://localhost:3001/src/core/ScrollEngine.js\")",
+      "Bash(curl -s \"http://localhost:3001/src/world/CameraPath.js\")",
+      "Bash(curl -s \"http://localhost:3001/\")",
+      "Bash(netstat -ano)",
+      "Bash(awk '{print $5}')",
+      "Bash(xargs -I{} taskkill /PID {} /F sleep 2)",
+      "Bash(curl -s \"http://localhost:3002/src/main.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3002/)",
+      "Bash(taskkill /PID 17360 /F)",
+      "Bash(taskkill /PID 2824 /F)",
+      "Bash(curl -s \"http://localhost:3002/src/world/Ocean.js\")",
+      "Bash(curl -s \"http://localhost:3002/src/world/Atmosphere.js\")"
+    ]
+  }
+}

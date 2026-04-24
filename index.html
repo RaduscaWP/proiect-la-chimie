@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scanarea Planetei — Urma Plasticului</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@300;400;600&family=Courier+Prime:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <div class="loading-scanner">
+      <svg class="scanner-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="scanner-ring-outer" cx="60" cy="60" r="50" stroke="rgba(74,155,190,0.35)" stroke-width="0.75"/>
+        <circle class="scanner-ring-inner" cx="60" cy="60" r="32" stroke="rgba(74,155,190,0.25)" stroke-width="0.75"/>
+        <circle cx="60" cy="60" r="3" fill="rgba(74,155,190,0.6)"/>
+        <line class="scanner-h" x1="10" y1="60" x2="110" y2="60" stroke="rgba(74,155,190,0.15)" stroke-width="0.5"/>
+        <line class="scanner-v" x1="60" y1="10" x2="60" y2="110" stroke="rgba(74,155,190,0.15)" stroke-width="0.5"/>
+      </svg>
+      <div class="scanner-sweep"></div>
+    </div>
+    <div class="loading-label">INIȚIALIZARE SCANARE PLANETARĂ</div>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar" id="loading-bar"></div>
+    </div>
+    <div class="loading-percent" id="loading-percent">0%</div>
+  </div>
+
+  <!-- MAIN CANVAS -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- SCROLL CONTAINER — creates scroll height, invisible -->
+  <div id="scroll-container"></div>
+
+  <!-- HUD OVERLAY -->
+  <div id="hud-container"></div>
+
+  <!-- ARTIFACT DETAIL OVERLAY -->
+  <div id="overlay" class="overlay hidden">
+    <button id="overlay-close" class="overlay-close">
+      <span>[ ÎNCHIDE SCANARE ]</span>
+    </button>
+    <div class="overlay-content">
+      <div class="overlay-id" id="overlay-id"></div>
+      <div class="overlay-divider"></div>
+      <div class="overlay-section">
+        <span class="overlay-section-label">////// SUMAR</span>
+        <p id="overlay-summary"></p>
+      </div>
+      <div class="overlay-section">
+        <span class="overlay-section-label">////// IMPACT</span>
+        <p id="overlay-impact"></p>
+      </div>
+      <div class="overlay-section">
+        <span class="overlay-section-label">////// ACȚIUNE</span>
+        <p id="overlay-action"></p>
+      </div>
+    </div>
+    <div class="corner top-left"></div>
+    <div class="corner top-right"></div>
+    <div class="corner bottom-left"></div>
+    <div class="corner bottom-right"></div>
+  </div>
+
+  <!-- AUDIO TOGGLE -->
+  <button id="audio-toggle" class="audio-toggle">
+    <span id="audio-label">◁) SUNET: ACTIV</span>
+  </button>
+
+  <!-- SCAN LINE -->
+  <div id="scan-line"></div>
+
+  <!-- SCROLL HINT -->
+  <div id="scroll-hint">
+    <span>Derulați pentru a iniția scanarea</span>
+    <div class="scroll-arrow">↓</div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
